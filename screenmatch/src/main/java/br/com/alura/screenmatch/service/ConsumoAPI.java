@@ -8,8 +8,6 @@ import java.net.http.HttpResponse;
 
 public class ConsumoAPI {
 
-
-
     public String obterEndereco(String endereco){
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
