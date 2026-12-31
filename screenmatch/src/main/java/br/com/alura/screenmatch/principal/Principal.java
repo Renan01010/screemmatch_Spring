@@ -1,6 +1,8 @@
 package br.com.alura.screenmatch.principal;
 
+import br.com.alura.screenmatch.model.DadosEpisodio;
 import br.com.alura.screenmatch.model.DadosSerie;
+import br.com.alura.screenmatch.model.DadosTemporada;
 import br.com.alura.screenmatch.service.SerieService;
 
 import java.util.Scanner;
@@ -25,12 +27,28 @@ public class Principal {
             if (serie != null) {
                 System.out.println(serie);
             }
+
+            System.out.println("Digite o numero da temporada");
+            String temporada = leitura.nextLine();
+
+            if(temporada.equals("-1")){
+                System.out.println("Ecerrando");
+                break;
+            }
+            var temporadaInt = Integer.parseInt(temporada);
+
+            System.out.println("Digite o numero do episodio");
+            var episodio = leitura.nextLine();
+
+            if(episodio.equals("-1")){
+                System.out.println("Ecerrando");
+                break;
+            }
+
+            var episodioInt = Integer.parseInt(episodio);
+            DadosEpisodio serieEpisodio = serieService.buscarDadosEpisodio(nomeSerie.trim(), episodioInt, temporadaInt);
+            System.out.println(serieEpisodio);
         }
-
-
-
-
-
 
     }
 
