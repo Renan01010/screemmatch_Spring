@@ -3,9 +3,11 @@ package br.com.alura.screenmatch.model;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import java.util.List;
+
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record DadosTemporada(@JsonAlias("title") String titulo,
-                             @JsonAlias("season") Integer temporada,
+public record DadosTemporada(@JsonAlias("Title") String titulo,
+                             @JsonAlias("Season") Integer temporada,
                              @JsonAlias("totalSeasons") Integer totalTemporada,
-                             @JsonAlias("Episodes") String episodio) {
+                             @JsonAlias("Episodes") List<DadosEpisodio> episodio) {
 }
