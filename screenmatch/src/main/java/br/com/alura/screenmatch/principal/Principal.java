@@ -5,6 +5,7 @@ import br.com.alura.screenmatch.model.DadosSerie;
 import br.com.alura.screenmatch.model.DadosTemporada;
 import br.com.alura.screenmatch.service.SerieService;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Principal {
@@ -17,7 +18,7 @@ public class Principal {
             var nomeSerie = leitura.nextLine();
 
             if(nomeSerie.equals("-1")){
-                System.out.println("Ecerrando");
+                System.out.println("Ecerrando...");
                 break;
             }
 
@@ -29,10 +30,10 @@ public class Principal {
             }
 
             System.out.println("Digite o numero da temporada");
-            String temporada = leitura.nextLine();
+            var temporada = leitura.nextLine();
 
             if(temporada.equals("-1")){
-                System.out.println("Ecerrando");
+                System.out.println("Ecerrando...");
                 break;
             }
             var temporadaInt = Integer.parseInt(temporada);
@@ -41,13 +42,28 @@ public class Principal {
             var episodio = leitura.nextLine();
 
             if(episodio.equals("-1")){
-                System.out.println("Ecerrando");
+                System.out.println("Ecerrando...");
                 break;
             }
 
             var episodioInt = Integer.parseInt(episodio);
             DadosEpisodio serieEpisodio = serieService.buscarDadosEpisodio(nomeSerie.trim(), episodioInt, temporadaInt);
             System.out.println(serieEpisodio);
+
+            System.out.println("Deseja ver os dados de todas as temporada?");
+            temporada = leitura.nextLine();
+
+            if(temporada.equalsIgnoreCase("não") || temporada.equalsIgnoreCase("nao")){
+                continue;
+            }
+
+            if(temporada.equals("-1")){
+                System.out.println("Ecerrando...");
+                break;
+            }
+
+            List<DadosTemporada> serieTemporada = serieService.buscarDadosTemporada(nomeSerie.trim());
+            serieTemporada.forEach(System.out::println);
         }
 
     }

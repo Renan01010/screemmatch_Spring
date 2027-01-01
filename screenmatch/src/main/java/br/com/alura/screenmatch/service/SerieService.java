@@ -44,13 +44,6 @@ public class SerieService {
             dadosTemporada = conversor.obterDados(json, DadosTemporada.class);
             temporadas.add(dadosTemporada);
             System.out.println("Processando temporada "+ i +" ...");
-
-            if(i==15) {
-                temporadas.forEach(System.out::println);
-                System.out.println("Finalizando...");
-            }
-            return temporadas;
-
         }
         return temporadas;
     }
