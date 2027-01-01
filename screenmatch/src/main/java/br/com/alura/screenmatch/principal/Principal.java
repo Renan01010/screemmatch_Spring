@@ -63,7 +63,9 @@ public class Principal {
             }
 
             List<DadosTemporada> serieTemporada = serieService.buscarDadosTemporada(nomeSerie.trim());
-            serieTemporada.forEach(System.out::println);
+//            serieTemporada.forEach(System.out::println);
+
+            serieTemporada.forEach(t -> t.episodio().forEach(e -> System.out.println(e.titulo())));
         }
 
     }
